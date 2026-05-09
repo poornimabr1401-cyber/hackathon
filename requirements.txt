@@ -1,0 +1,11 @@
+streamlit
+googletrans==4.0.0-rc1
+PyPDF2
+python-docx
+opencv-python-headless
+pytesseract
+Pillow
+SpeechRecognition
+gtts
+deep-translator
+numpy
