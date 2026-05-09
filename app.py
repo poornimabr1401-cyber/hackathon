@@ -11,6 +11,7 @@ import os
 
 translator = Translator()
 
+# ---------------- PAGE CONFIG ----------------
 st.set_page_config(
     page_title="Multi-Modal Translator Studio",
     layout="wide"
@@ -18,6 +19,7 @@ st.set_page_config(
 
 st.title("🌐 Multi-Modal Translator Studio")
 
+# ---------------- SIDEBAR ----------------
 menu = st.sidebar.selectbox(
     "Select Mode",
     [
@@ -27,6 +29,7 @@ menu = st.sidebar.selectbox(
     ]
 )
 
+# ---------------- LANGUAGES ----------------
 languages = {
     "English": "en",
     "Hindi": "hi",
@@ -36,6 +39,9 @@ languages = {
     "Telugu": "te"
 }
 
+# =====================================================
+# TEXT TRANSLATOR
+# =====================================================
 if menu == "Text Translator":
 
     st.header("📝 Text Translator")
@@ -70,6 +76,9 @@ if menu == "Text Translator":
             file_name="translated_text.txt"
         )
 
+# =====================================================
+# IMAGE TRANSLATOR
+# =====================================================
 elif menu == "Image Translator":
 
     st.header("🖼️ Image Translator")
@@ -121,6 +130,9 @@ elif menu == "Image Translator":
             file_name="translated_image_text.txt"
         )
 
+# =====================================================
+# DOCUMENT TRANSLATOR
+# =====================================================
 elif menu == "Document Translator":
 
     st.header("📄 Document Translator")
@@ -149,6 +161,7 @@ elif menu == "Document Translator":
             for page in pdf_reader.pages:
                 extracted_text += page.extract_text()
 
+        # ---------- DOCX ----------
         elif file_name.endswith(".docx"):
 
             document = docx.Document(uploaded_file)
@@ -156,7 +169,7 @@ elif menu == "Document Translator":
             for para in document.paragraphs:
                 extracted_text += para.text + "\n"
 
-      
+        # ---------- TXT ----------
         elif file_name.endswith(".txt"):
 
             extracted_text = uploaded_file.read().decode("utf-8")
